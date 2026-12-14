@@ -2,6 +2,8 @@
 resolver = "2"
 members = [
     "crates/switchforge-packet",
+    "crates/switchforge-core",
+    "crates/switchforge-refmodel",
 ]
 
 [workspace.package]

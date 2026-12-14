@@ -1,0 +1,23 @@
+[package]
+name = "switchforge-core"
+description = "SwitchForge match-action pipeline, multi-port switch model and deterministic discrete-event simulator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+switchforge-packet.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+switchforge-refmodel.workspace = true
+
+[[bench]]
+name = "pipeline"
+harness = false
+
+[lints]
+workspace = true

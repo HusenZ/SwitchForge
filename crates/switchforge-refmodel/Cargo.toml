@@ -1,0 +1,15 @@
+[package]
+name = "switchforge-refmodel"
+description = "Independent reference model of SwitchForge forwarding decisions, used for differential testing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+switchforge-core.workspace = true
+
+[lints]
+workspace = true
