@@ -1,0 +1,15 @@
+# cargo bench -p switchforge-core (release, Apple M4, macOS, 1,000,000 IMIX packets, uniform traffic)
+# Measured 2026-12-14; median of 5 (parse, parse+classify) or 3 (full simulation) passes.
+benchmark                               ns/packet     Mpackets/s
+parse (4p)                                   13.7          72.96
+parse+classify (4p, 6 rules)                 34.2          29.28
+full simulation (4p, 6 rules)               134.2           7.45
+parse (16p)                                  14.7          68.11
+parse+classify (16p, 18 rules)               43.4          23.05
+full simulation (16p, 18 rules)             153.4           6.52
+parse (16p)                                  15.1          66.16
+parse+classify (16p, 82 rules)              126.2           7.93
+full simulation (16p, 82 rules)             236.7           4.22
+parse (16p)                                  14.8          67.72
+parse+classify (16p, 274 rules)             360.3           2.78
+full simulation (16p, 274 rules)            457.9           2.18
