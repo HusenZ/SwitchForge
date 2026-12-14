@@ -4,6 +4,7 @@ members = [
     "crates/switchforge-packet",
     "crates/switchforge-core",
     "crates/switchforge-refmodel",
+    "crates/switchforge-cli",
 ]
 
 [workspace.package]

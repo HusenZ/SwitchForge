@@ -1,0 +1,22 @@
+{
+  "format": "switchforge-config/v1",
+  "name": "basic-4port",
+  "pipeline_delay_ps": 500000,
+  "parser": { "min_frame_len": 60, "max_frame_len": 9216, "verify_ipv4_checksum": true },
+  "default_action": { "type": "drop" },
+  "ports": [
+    { "id": 0, "name": "uplink", "bandwidth_bps": 10000000000, "queue_capacity_packets": 64 },
+    { "id": 1, "name": "srv-a", "bandwidth_bps": 1000000000, "queue_capacity_packets": 16 },
+    { "id": 2, "name": "srv-b", "bandwidth_bps": 1000000000, "queue_capacity_packets": 16, "queue_capacity_bytes": 12000 },
+    { "id": 3, "name": "mgmt", "bandwidth_bps": 100000000, "queue_capacity_packets": 8, "wire_overhead_bytes": 24 }
+  ],
+  "rules": [
+    { "id": 1, "priority": 1000, "match": { "ip_proto": 6, "dst_port": 23 }, "action": { "type": "drop" } },
+    { "id": 2, "priority": 900, "match": { "dst_mac": "ff:ff:ff:ff:ff:ff" }, "action": { "type": "flood" } },
+    { "id": 3, "priority": 800, "match": { "ethertype": "0x88cc" }, "action": { "type": "flood", "ports": [0, 3] } },
+    { "id": 10, "priority": 100, "match": { "dst_ip": "10.0.1.0/24" }, "action": { "type": "forward", "port": 1 } },
+    { "id": 11, "priority": 100, "match": { "dst_ip": "10.0.2.0/24" }, "action": { "type": "forward", "port": 2 } },
+    { "id": 12, "priority": 100, "match": { "dst_ip": "10.0.3.0/24", "ip_proto": 17, "dst_port": "161-162" }, "action": { "type": "forward", "port": 3 } },
+    { "id": 20, "priority": 50, "match": { "in_ports": [1, 2, 3] }, "action": { "type": "forward", "port": 0 } }
+  ]
+}

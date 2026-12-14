@@ -1,0 +1,23 @@
+{
+  "format": "switchforge-workload/v1",
+  "description": "Hand-written workload for examples/basic-4port.json: unicast, a burst that overflows srv-a, broadcast flooding, rule drops and malformed frames.",
+  "frames": [
+    { "type": "tcp", "dst_mac": "02:00:00:00:01:01", "src_mac": "02:00:00:00:00:01", "src_ip": "192.0.2.10", "dst_ip": "10.0.1.5", "src_port": 40000, "dst_port": 443, "payload_len": 1400 },
+    { "type": "udp", "dst_mac": "02:00:00:00:02:01", "src_mac": "02:00:00:00:00:01", "src_ip": "192.0.2.10", "dst_ip": "10.0.2.7", "src_port": 5000, "dst_port": 5001, "payload_len": 200 }
+  ],
+  "packets": [
+    { "time_ps": 0, "port": 1, "frame": { "type": "udp", "dst_mac": "02:00:00:00:00:01", "src_mac": "02:00:00:00:01:01", "src_ip": "10.0.1.5", "dst_ip": "192.0.2.10", "src_port": 443, "dst_port": 40000, "payload_len": 100 } },
+    { "time_ps": 2000000, "port": 0, "frame": { "type": "tcp", "dst_mac": "02:00:00:00:01:01", "src_mac": "02:00:00:00:00:01", "src_ip": "192.0.2.10", "dst_ip": "10.0.1.5", "src_port": 40001, "dst_port": 23, "payload_len": 10 } },
+    { "time_ps": 3000000, "port": 2, "frame": { "type": "ethernet", "dst_mac": "ff:ff:ff:ff:ff:ff", "src_mac": "02:00:00:00:02:01", "ethertype": "0x0806", "payload_len": 28 } },
+    { "time_ps": 4000000, "port": 1, "frame": { "type": "ethernet", "dst_mac": "01:80:c2:00:00:0e", "src_mac": "02:00:00:00:01:01", "ethertype": "0x88cc", "payload_len": 40 } },
+    { "time_ps": 5000000, "port": 0, "frame": { "type": "udp", "dst_mac": "02:00:00:00:03:01", "src_mac": "02:00:00:00:00:01", "src_ip": "192.0.2.10", "dst_ip": "10.0.3.2", "src_port": 1024, "dst_port": 161, "payload_len": 60 } },
+    { "time_ps": 6000000, "port": 0, "frame": { "type": "udp", "dst_mac": "02:00:00:00:09:01", "src_mac": "02:00:00:00:00:01", "src_ip": "192.0.2.10", "dst_ip": "10.0.9.9", "src_port": 1024, "dst_port": 9999, "payload_len": 60 } },
+    { "time_ps": 7000000, "port": 0, "frame": { "type": "hex", "data": "020000000101020000000001 0800 4500002e000040004011ffff c000020a0a000105 0000000000000000000000000000000000000000000000000000" } },
+    { "time_ps": 8000000, "port": 0, "frame": { "type": "hex", "data": "0200000001010200000000010800450000" } },
+    { "time_ps": 9000000, "port": 0, "frame": { "type": "hex", "data": "020000000101020000000001810000010800 4500002e00004000401100000000000000000000 0000000000000000000000000000000000000000000000000000" } }
+  ],
+  "generators": [
+    { "kind": "constant_rate", "port": 0, "start_ps": 20000000, "count": 40, "interval_ps": 1200000, "frame_ref": 0 },
+    { "kind": "burst", "port": 3, "start_ps": 20000000, "bursts": 3, "burst_size": 4, "spacing_ps": 22000000, "burst_interval_ps": 200000000, "frame_ref": 1 }
+  ]
+}
